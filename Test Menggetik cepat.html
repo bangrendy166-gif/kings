@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KetikKilat - Tes Mengetik Cepat Bahasa Indonesia (WPM & Akurasi)</title>
+    <meta name="description" content="Uji kecepatan mengetik (WPM) dan akurasi Bahasa Indonesia secara gratis dengan KetikKilat. Dilengkapi papan peringkat otomatis per durasi, mode gelap/terang, dan berbagi skor.">
+    <meta name="keywords" content="tes mengetik, tes mengetik cepat, typing test bahasa indonesia, hitung wpm, latihan mengetik, ketikkilat">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="author" content="KetikKilat">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="KetikKilat - Tes Mengetik Cepat Bahasa Indonesia">
+    <meta property="og:description" content="Ukur kecepatan mengetik (WPM) dan tingkat akurasi Anda dalam Bahasa Indonesia, pantau peringkat otomatis, dan bagikan hasil skor.">
+    <meta property="og:site_name" content="KetikKilat">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="KetikKilat - Tes Mengetik Cepat Bahasa Indonesia">
+    <meta name="twitter:description" content="Uji kecepatan mengetik dan akurasi Bahasa Indonesia secara langsung di browser.">
+
+    <!-- Structured Data (JSON-LD) for Google Search -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "KetikKilat",
+        "inLanguage": "id",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+        },
+        "description": "Aplikasi web gratis untuk menguji kecepatan mengetik (WPM) dan akurasi dalam Bahasa Indonesia dengan papan peringkat otomatis."
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-scaleUp {
+            animation: scaleUp 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <header class="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-lg shadow-indigo-600/30 flex items-center justify-center">
+                <i class="fa-solid fa-keyboard text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight bg-gradient-to-r from-indigo-500 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400 bg-clip-text text-transparent">KetikKilat</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Uji Kecepatan Mengetik Bahasa Indonesia</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3">
+            <button id="btn-leaderboard" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition shadow-sm border border-slate-200 dark:border-slate-700/50 flex items-center gap-2 text-sm font-medium" title="Papan Peringkat">
+                <i class="fa-solid fa-trophy text-amber-500 dark:text-amber-400"></i>
+                <span class="hidden sm:inline">Peringkat</span>
+            </button>
+            <button id="btn-settings" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition shadow-sm border border-slate-200 dark:border-slate-700/50 flex items-center gap-2 text-sm font-medium" title="Pengaturan">
+                <i class="fa-solid fa-gear"></i>
+                <span class="hidden sm:inline">Pengaturan</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-4xl mx-auto px-6 flex-grow flex flex-col justify-center items-center -mt-6">
+        
+        <!-- Public Link Shared Notification Banner -->
+        <div id="shared-banner" class="hidden w-full mb-6 bg-gradient-to-r from-indigo-100 to-slate-100 dark:from-indigo-900/80 dark:to-slate-800 border border-indigo-300 dark:border-indigo-500/40 rounded-2xl p-4 flex items-center justify-between shadow-lg backdrop-blur">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600/20 dark:bg-indigo-600/30 p-2 rounded-xl text-indigo-600 dark:text-indigo-400">
+                    <i class="fa-solid fa-share-nodes text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-indigo-900 dark:text-indigo-200" id="shared-banner-title">Melihat Hasil Kartu Berbagi</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400" id="shared-banner-subtitle">Skor dibagikan oleh teman Anda.</p>
+                </div>
+            </div>
+            <button id="btn-close-shared" class="text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 bg-white dark:bg-slate-800/80 rounded-xl text-xs border border-slate-300 dark:border-slate-700 transition font-medium">Kembali ke Tes</button>
+        </div>
+
+        <!-- Typing Test Arena Container -->
+        <div id="typing-arena" class="w-full bg-white/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-3xl p-8 shadow-xl dark:shadow-2xl backdrop-blur relative overflow-hidden transition-all">
+            
+            <!-- Top Arena Bar: Timer & Quick Actions -->
+            <div class="flex items-center justify-between mb-8">
+                <!-- Compact Timer Badge -->
+                <div id="timer-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600/40 text-slate-800 dark:text-slate-200 text-sm font-mono font-medium shadow-sm">
+                    <i class="fa-regular fa-clock text-indigo-500 dark:text-indigo-400"></i>
+                    <span id="timer-display">60</span>s
+                </div>
+
+                <!-- Shortcuts Hint -->
+                <div class="hidden sm:flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-700/30 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <kbd class="font-mono bg-white dark:bg-slate-700 px-1.5 py-0.5 rounded text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-transparent">Ctrl</kbd> + <kbd class="font-mono bg-white dark:bg-slate-700 px-1.5 py-0.5 rounded text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-transparent">A</kbd> Ulangi
+                    </span>
+                    <span class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-700/30 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <kbd class="font-mono bg-white dark:bg-slate-700 px-1.5 py-0.5 rounded text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-transparent">Tab</kbd> Fokus
+                    </span>
+                </div>
+
+                <!-- Reset Button -->
+                <button id="btn-restart" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700/40 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition border border-slate-200 dark:border-slate-600/40 flex items-center gap-2 text-xs font-semibold" title="Mulai Ulang (Ctrl+A)">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Ulangi</span>
+                </button>
+            </div>
+
+            <!-- Words Display Area -->
+            <div id="words-container" tabindex="0" class="relative font-mono leading-relaxed outline-none overflow-hidden select-none cursor-text transition-all duration-200 py-4 px-2 min-h-[140px] max-h-[220px] text-xl flex flex-wrap content-start gap-x-3 gap-y-3">
+                <!-- Word boxes populated by JS -->
+            </div>
+
+            <!-- Hidden Input for Capturing Keystrokes -->
+            <input type="text" id="hidden-input" class="absolute opacity-0 pointer-events-none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+
+            <!-- Overlay for Starting / Focus Prompt -->
+            <div id="start-overlay" class="absolute inset-0 bg-slate-100/85 dark:bg-slate-900/80 backdrop-blur-sm rounded-3xl flex flex-col items-center justify-center cursor-pointer transition-opacity z-10">
+                <div class="bg-indigo-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-600/40 mb-4 animate-bounce">
+                    <i class="fa-solid fa-keyboard text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Klik di sini atau ketik untuk mulai</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Atau tekan tombol <kbd class="px-2 py-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200 font-mono text-xs">Tab</kbd> untuk fokus</p>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden w-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-3xl p-8 shadow-xl dark:shadow-2xl backdrop-blur relative animate-fadeIn">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30 mb-4">
+                    <i class="fa-solid fa-award text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Tes Selesai!</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Berikut adalah rekap performa mengetik Anda dalam Bahasa Indonesia.</p>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5 text-center">
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">WPM</span>
+                    <span id="res-wpm" class="text-4xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">0</span>
+                    <span class="block text-[10px] text-slate-400 dark:text-slate-500 mt-1">Kata per Menit</span>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5 text-center">
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Akurasi</span>
+                    <span id="res-accuracy" class="text-4xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">0%</span>
+                    <span class="block text-[10px] text-slate-400 dark:text-slate-500 mt-1">Ketepatan Ketikan</span>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5 text-center">
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Karakter</span>
+                    <span id="res-chars" class="text-4xl font-extrabold font-mono text-cyan-600 dark:text-cyan-400">0/0</span>
+                    <span class="block text-[10px] text-slate-400 dark:text-slate-500 mt-1">Benar / Salah</span>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5 text-center">
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Durasi</span>
+                    <span id="res-time" class="text-4xl font-extrabold font-mono text-amber-500 dark:text-amber-400">60s</span>
+                    <span class="block text-[10px] text-slate-400 dark:text-slate-500 mt-1">Waktu Tes</span>
+                </div>
+            </div>
+
+            <!-- Save Score Form & Google Search Integration Box -->
+            <div class="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700/50 rounded-2xl p-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <!-- Leaderboard Save Column -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="player-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Peringkat Otomatis (Update jika melewati skor lama)</label>
+                            <span id="auto-rank-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"></span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="player-name" placeholder="Masukkan nama Anda..." maxlength="20" class="flex-grow bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+                            <button id="btn-save-score" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center gap-2 whitespace-nowrap">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan
+                            </button>
+                        </div>
+                        <p id="rank-status-hint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Jika nama sudah terdaftar, skor akan otomatis diperbarui bila WPM/Akurasi lebih tinggi.</p>
+                    </div>
+
+                    <!-- Google Search Web Integration Column -->
+                    <div>
+                        <label for="google-search-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Cari Kata/Materi di Google Search</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="google-search-input" placeholder="Masukkan kata kunci pencarian..." class="flex-grow bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                            <a id="btn-google-search" href="https://www.google.com/search?q=Indonesia" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm rounded-xl transition shadow-lg shadow-cyan-600/30 flex items-center gap-2 whitespace-nowrap">
+                                <i class="fa-brands fa-google"></i> Cari
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Public Link & Card Export Options -->
+                <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Bagikan Skor Publik</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Salin tautan atau teks ringkasan kartu skor untuk dibagikan.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-copy-link" class="px-4 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-link text-indigo-500 dark:text-indigo-400"></i>
+                            <span>Salin Tautan Publik</span>
+                        </button>
+                        <button id="btn-copy-card" class="px-4 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-copy text-cyan-500 dark:text-cyan-400"></i>
+                            <span>Salin Teks Kartu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-center gap-4">
+                <button id="btn-retry" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> Tes Lagi
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-950/70 dark:bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md p-6 shadow-2xl animate-scaleUp">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-indigo-500 dark:text-indigo-400"></i> Pengaturan Tes
+                </h3>
+                <button id="btn-close-settings" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Duration Selector -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">Durasi Tes (Detik)</label>
+                    <div class="grid grid-cols-3 gap-3" id="duration-options">
+                        <button data-duration="30" class="duration-btn py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:border-indigo-500 transition">30s</button>
+                        <button data-duration="60" class="duration-btn py-2.5 px-4 rounded-xl border border-indigo-500 bg-indigo-500/15 dark:bg-indigo-600/20 text-indigo-600 dark:text-indigo-300 font-semibold text-sm transition">60s</button>
+                        <button data-duration="120" class="duration-btn py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:border-indigo-500 transition">120s</button>
+                    </div>
+                </div>
+
+                <!-- Font Size Selector (M, L, XL) -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">Ukuran Font Kata</label>
+                    <div class="grid grid-cols-3 gap-3" id="fontsize-options">
+                        <button data-size="M" class="fontsize-btn py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:border-indigo-500 transition">Sedang (M)</button>
+                        <button data-size="L" class="fontsize-btn py-2.5 px-4 rounded-xl border border-indigo-500 bg-indigo-500/15 dark:bg-indigo-600/20 text-indigo-600 dark:text-indigo-300 font-semibold text-sm transition">Besar (L)</button>
+                        <button data-size="XL" class="fontsize-btn py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:border-indigo-500 transition">Sangat Besar (XL)</button>
+                    </div>
+                </div>
+
+                <!-- Theme Switcher -->
+                <div class="flex items-center justify-between py-2 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200">Mode Tampilan</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Ganti tema Gelap atau Terang</span>
+                    </div>
+                    <button id="btn-theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-2 text-sm font-medium">
+                        <i class="fa-solid fa-moon text-indigo-500 dark:text-indigo-400" id="theme-icon"></i>
+                        <span id="theme-text">Gelap</span>
+                    </button>
+                </div>
+
+                <!-- Sound Toggle -->
+                <div class="flex items-center justify-between py-2 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200">Suara Ketikan</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Efek audio Web Audio API</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="sound-toggle" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-slate-300 dark:bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                <button id="btn-save-settings" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm rounded-xl transition shadow-lg shadow-indigo-600/30">Simpan & Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-modal" class="fixed inset-0 bg-slate-950/70 dark:bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg p-6 shadow-2xl animate-scaleUp">
+            <div class="flex items-center justify-between mb-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-500 dark:text-amber-400"></i> Papan Peringkat Lokal
+                </h3>
+                <button id="btn-close-leaderboard" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Duration Filter Tabs -->
+            <div class="grid grid-cols-4 gap-2 mb-4 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/60" id="lb-filter-tabs">
+                <button data-lb-filter="all" class="lb-filter-btn py-1.5 px-3 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">Semua</button>
+                <button data-lb-filter="30" class="lb-filter-btn py-1.5 px-3 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">30s</button>
+                <button data-lb-filter="60" class="lb-filter-btn py-1.5 px-3 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">60s</button>
+                <button data-lb-filter="120" class="lb-filter-btn py-1.5 px-3 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">120s</button>
+            </div>
+
+            <div class="max-h-[320px] overflow-y-auto space-y-3 pr-1" id="leaderboard-list">
+                <!-- Dynamically populated leaderboard items -->
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <button id="btn-clear-leaderboard" class="px-4 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold rounded-xl border border-rose-500/20 transition">Hapus Riwayat</button>
+                <button id="btn-close-lb" class="px-5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white text-xs font-semibold rounded-xl transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base" id="toast-icon"></i>
+        <span id="toast-msg">Tautan berhasil disalin!</span>
+    </div>
+
+    <footer class="w-full max-w-5xl mx-auto px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800/60 mt-auto">
+        <p>KetikKilat &bull; Dirancang dengan standar akurasi tinggi untuk pengetik bahasa Indonesia.</p>
+    </footer>
+
+    <!-- Application Logic Script -->
+    <script>
+        const INDONESIAN_WORDS = [
+            "yang", "dan", "di", "dari", "ini", "itu", "dengan", "untuk", "tidak", "adalah", "dalam", "akan", "pada", "juga", "ke", "karena", "tersebut", "oleh", "sebagai", "bisa", "bahwa", "mereka", "antara", "saat", "tentang", "maupun", "terdapat", "melalui", "mempunyai", "seperti", "kepada", "hanya", "sudah", "ada", "banyak", "orang", "tahun", "waktu", "sebuah", "negara", "pemerintah", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "indonesia", "nusantara", "jakarta", "bandung", "surabaya", "yogyakarta", "semarang", "makassar", "medan", "bali", "pendidikan", "teknologi", "informasi", "komputer", "internet", "jaringan", "bahasa", "pembelajaran", "mahasiswa", "universitas", "sekolah", "belajar", "bekerja", "masyarakat", "ekonomi", "pembangunan", "kesehatan", "lingkungan", "pariwisata", "budaya", "sejarah", "perkembangan", "kemajuan", "inovasi", "kreativitas", "produktivitas", "kecepatan", "ketepatan", "kualitas", "performa", "sistem", "aplikasi", "program", "perangkat", "lunak", "keras", "data", "analisis", "digital", "koneksi", "keamanan", "privasi", "transparansi", "demokrasi", "keadilan", "kesejahteraan", "kemakmuran", "persatuan", "kesatuan", "gotong", "royong", "kebersamaan", "harmoni", "kedamaian", "kehidupan", "manusia", "alam", "semesta", "bintang", "matahari", "bumi", "lautan", "gunung", "sungai", "hutan", "pohon", "bunga", "hewan", "burung", "ikan", "kucing", "anjing", "kuda", "sapi", "kerbau", "kambing", "ayam", "bebek", "angsa", "merpati", "elang", "harimau", "singa", "gajah", "ular", "buaya", "kura", "katak", "kupu", "nyamuk", "lalat", "semut", "lebah", "madu", "gula", "garam", "nasi", "goreng", "sate", "rendang", "soto", "bakso", "mie", "padang", "gudeg", "rawon", "pempek", "es", "teh", "manis", "kopi", "susu", "air", "putih", "kelapa", "muda", "jeruk", "mangga", "pisang", "apel", "semangka", "melon", "anggur", "pepaya", "nanas", "durian", "rambutan", "salak", "duku", "manggis", "jambu", "kedondong", "buku", "pensil", "pulpen", "penghapus", "penggaris", "tas", "sepatu", "baju", "celana", "topi", "jaket", "kaos", "kemeja", "jas", "dasi", "sabuk", "kaki", "cermin", "meja", "kursi", "lemari", "pintu", "jendela", "atap", "lantai", "dinding", "rumah", "gedung", "kantor", "pabrik", "toko", "pasar", "mall", "supermarket", "hotel", "restoran", "klinik", "apotek", "bank", "pos", "stasiun", "bandara", "pelabuhan", "terminal", "jalan", "raya", "gang", "jembatan", "terowongan", "taman", "lapangan", "stadion", "kolam", "renang", "pantai", "pulau", "teluk", "selat", "samudra", "benua", "kota", "kabupaten", "kecamatan", "kelurahan", "desa", "dusun"
+        ];
+
+        const STORAGE_KEY_LEADERBOARD = 'ketikkilat_leaderboard';
+        const STORAGE_KEY_PLAYER_NAME = 'ketikkilat_player_name';
+
+        // State variables
+        let testDuration = 60;
+        let fontSize = 'L';
+        let soundEnabled = true;
+        let isDarkMode = true;
+        let wordsState = [];
+        let currentWordIndex = 0;
+        let timer = null;
+        let timeLeft = 60;
+        let isStarted = false;
+        let isFinished = false;
+        let correctCharsCount = 0;
+        let incorrectCharsCount = 0;
+        let lastScoreSavedForRun = false;
+        let activeLbFilter = 'all';
+
+        // DOM Elements
+        const wordsContainer = document.getElementById('words-container');
+        const hiddenInput = document.getElementById('hidden-input');
+        const startOverlay = document.getElementById('start-overlay');
+        const timerDisplay = document.getElementById('timer-display');
+        const typingArena = document.getElementById('typing-arena');
+        const resultsScreen = document.getElementById('results-screen');
+        const btnRestart = document.getElementById('btn-restart');
+        const btnRetry = document.getElementById('btn-retry');
+        
+        // Results elements
+        const resWpm = document.getElementById('res-wpm');
+        const resAccuracy = document.getElementById('res-accuracy');
+        const resChars = document.getElementById('res-chars');
+        const resTime = document.getElementById('res-time');
+        const playerNameInput = document.getElementById('player-name');
+        const btnSaveScore = document.getElementById('btn-save-score');
+        const autoRankBadge = document.getElementById('auto-rank-badge');
+        const rankStatusHint = document.getElementById('rank-status-hint');
+        const googleSearchInput = document.getElementById('google-search-input');
+        const btnGoogleSearch = document.getElementById('btn-google-search');
+        const btnCopyLink = document.getElementById('btn-copy-link');
+        const btnCopyCard = document.getElementById('btn-copy-card');
+
+        // Shared Banner elements
+        const sharedBanner = document.getElementById('shared-banner');
+        const sharedBannerTitle = document.getElementById('shared-banner-title');
+        const sharedBannerSubtitle = document.getElementById('shared-banner-subtitle');
+        const btnCloseShared = document.getElementById('btn-close-shared');
+
+        // Modals & settings
+        const settingsModal = document.getElementById('settings-modal');
+        const btnSettings = document.getElementById('btn-settings');
+        const btnCloseSettings = document.getElementById('btn-close-settings');
+        const btnSaveSettings = document.getElementById('btn-save-settings');
+        const durationOptions = document.querySelectorAll('.duration-btn');
+        const fontsizeOptions = document.querySelectorAll('.fontsize-btn');
+        const btnThemeToggle = document.getElementById('btn-theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const soundToggle = document.getElementById('sound-toggle');
+
+        const leaderboardModal = document.getElementById('leaderboard-modal');
+        const btnLeaderboard = document.getElementById('btn-leaderboard');
+        const btnCloseLeaderboard = document.getElementById('btn-close-leaderboard');
+        const btnCloseLb = document.getElementById('btn-close-lb');
+        const leaderboardList = document.getElementById('leaderboard-list');
+        const btnClearLeaderboard = document.getElementById('btn-clear-leaderboard');
+        const lbFilterBtns = document.querySelectorAll('.lb-filter-btn');
+
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playKeySound(isError = false) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                if (isError) {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(350 + Math.random() * 80, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.05);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+                }
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        function playCompleteSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const notes = [440, 554.37, 659.25, 880];
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 0.3);
+                    }, idx * 100);
+                });
+            } catch (e) {}
+        }
+
+        function generateWords(count = 150) {
+            const result = [];
+            while (result.length < count) {
+                const shuffled = [...INDONESIAN_WORDS].sort(() => 0.5 - Math.random());
+                result.push(...shuffled);
+            }
+            return result.slice(0, count).map(w => ({ word: w, typed: '' }));
+        }
+
+        function appendMoreWords(count = 60) {
+            const newWords = generateWords(count);
+            wordsState.push(...newWords);
+            newWords.forEach((item, idx) => {
+                const wIdx = wordsState.length - count + idx;
+                wordsContainer.appendChild(createWordElement(item, wIdx));
+            });
+        }
+
+        function updateFontSizeClass() {
+            wordsContainer.classList.remove('text-lg', 'text-xl', 'text-2xl', 'text-3xl');
+            if (fontSize === 'M') {
+                wordsContainer.classList.add('text-lg');
+            } else if (fontSize === 'L') {
+                wordsContainer.classList.add('text-xl');
+            } else if (fontSize === 'XL') {
+                wordsContainer.classList.add('text-2xl');
+            }
+        }
+
+        function getSavedPlayerName() {
+            try {
+                return localStorage.getItem(STORAGE_KEY_PLAYER_NAME) || '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function setSavedPlayerName(name) {
+            try {
+                if (name) {
+                    localStorage.setItem(STORAGE_KEY_PLAYER_NAME, name);
+                }
+            } catch (e) {}
+        }
+
+        function initTest() {
+            isStarted = false;
+            isFinished = false;
+            lastScoreSavedForRun = false;
+            clearInterval(timer);
+            timeLeft = testDuration;
+            timerDisplay.textContent = timeLeft;
+            currentWordIndex = 0;
+            correctCharsCount = 0;
+            incorrectCharsCount = 0;
+
+            wordsState = generateWords(150);
+            renderAllWords();
+            wordsContainer.scrollTop = 0;
+
+            playerNameInput.disabled = false;
+            playerNameInput.value = getSavedPlayerName();
+            btnSaveScore.disabled = false;
+            btnSaveScore.classList.remove('opacity-50', 'cursor-not-allowed');
+            autoRankBadge.classList.add('hidden');
+            rankStatusHint.textContent = 'Jika nama sudah terdaftar, skor akan otomatis diperbarui bila WPM/Akurasi lebih tinggi.';
+
+            typingArena.classList.remove('hidden', 'opacity-50', 'pointer-events-none');
+            resultsScreen.classList.add('hidden');
+            startOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            hiddenInput.value = '';
+        }
+
+        function createWordElement(item, wIdx) {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'word inline-flex relative border-b-2 border-transparent pb-0.5 mx-1 my-1';
+            updateWordElement(wordSpan, item, wIdx);
+            return wordSpan;
+        }
+
+        function updateWordElement(wordSpan, item, wIdx) {
+            const isActiveWord = wIdx === currentWordIndex;
+            const targetWord = item.word;
+            const typedWord = item.typed;
+
+            wordSpan.className = 'word inline-flex relative border-b-2 pb-0.5 mx-1 my-1 transition-colors';
+            if (isActiveWord) {
+                wordSpan.classList.add('border-indigo-500/60');
+            } else if (wIdx < currentWordIndex && typedWord !== targetWord) {
+                wordSpan.classList.add('border-rose-500/50');
+            } else {
+                wordSpan.classList.add('border-transparent');
+            }
+
+            wordSpan.innerHTML = '';
+
+            for (let cIdx = 0; cIdx < targetWord.length; cIdx++) {
+                const charSpan = document.createElement('span');
+                charSpan.textContent = targetWord[cIdx];
+                charSpan.className = 'letter font-mono transition-colors';
+
+                if (cIdx < typedWord.length) {
+                    if (typedWord[cIdx] === targetWord[cIdx]) {
+                        charSpan.classList.add('text-slate-900', 'dark:text-slate-100');
+                    } else {
+                        charSpan.classList.add('text-rose-600', 'dark:text-rose-400', 'bg-rose-500/15', 'rounded');
+                    }
+                } else {
+                    charSpan.classList.add('text-slate-400', 'dark:text-slate-500');
+                }
+
+                if (isActiveWord && cIdx === typedWord.length) {
+                    charSpan.classList.add('bg-indigo-500/25', 'text-indigo-700', 'dark:text-indigo-200', 'rounded', 'border-b-2', 'border-indigo-500');
+                }
+
+                wordSpan.appendChild(charSpan);
+            }
+
+            if (typedWord.length > targetWord.length) {
+                const extraChars = typedWord.slice(targetWord.length);
+                const extraSpan = document.createElement('span');
+                extraSpan.className = 'extra-chars text-rose-600 dark:text-rose-400 bg-rose-500/15 rounded font-mono';
+                extraSpan.textContent = extraChars;
+                wordSpan.appendChild(extraSpan);
+            }
+
+            if (isActiveWord && typedWord.length >= targetWord.length) {
+                const endCursor = document.createElement('span');
+                endCursor.className = 'inline-block w-0.5 h-6 bg-indigo-500 animate-pulse ml-0.5 self-center';
+                wordSpan.appendChild(endCursor);
+            }
+        }
+
+        function renderAllWords() {
+            wordsContainer.innerHTML = '';
+            wordsState.forEach((item, wIdx) => {
+                wordsContainer.appendChild(createWordElement(item, wIdx));
+            });
+        }
+
+        function refreshWordsAround(indices) {
+            const wordElements = wordsContainer.children;
+            indices.forEach(idx => {
+                if (idx >= 0 && idx < wordsState.length && wordElements[idx]) {
+                    updateWordElement(wordElements[idx], wordsState[idx], idx);
+                }
+            });
+        }
+
+        function focusTypingInput() {
+            if (!isFinished && settingsModal.classList.contains('hidden') && leaderboardModal.classList.contains('hidden')) {
+                hiddenInput.focus();
+                startOverlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        typingArena.addEventListener('click', focusTypingInput);
+        wordsContainer.addEventListener('focus', focusTypingInput);
+
+        hiddenInput.addEventListener('keydown', (e) => {
+            if (isFinished) return;
+
+            if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                initTest();
+                focusTypingInput();
+                return;
+            }
+
+            if (!isStarted && e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                startTest();
+            }
+
+            const currentItem = wordsState[currentWordIndex];
+            if (!currentItem) return;
+
+            if (e.key === ' ') {
+                e.preventDefault();
+                if (currentItem.typed.length > 0) {
+                    const prevIdx = currentWordIndex;
+                    currentWordIndex++;
+
+                    if (currentWordIndex >= wordsState.length - 30) {
+                        appendMoreWords(60);
+                    }
+
+                    playKeySound(false);
+                    refreshWordsAround([prevIdx, currentWordIndex]);
+                    scrollToActiveWord();
+                } else {
+                    playKeySound(true);
+                }
+                return;
+            }
+
+            if (e.key === 'Backspace') {
+                e.preventDefault();
+                if (currentItem.typed.length > 0) {
+                    const removedIdx = currentItem.typed.length - 1;
+                    const removedChar = currentItem.typed[removedIdx];
+                    const targetChar = currentItem.word[removedIdx];
+
+                    if (removedIdx < currentItem.word.length && removedChar === targetChar) {
+                        correctCharsCount = Math.max(0, correctCharsCount - 1);
+                    } else {
+                        incorrectCharsCount = Math.max(0, incorrectCharsCount - 1);
+                    }
+
+                    currentItem.typed = currentItem.typed.slice(0, -1);
+                    playKeySound(false);
+                    refreshWordsAround([currentWordIndex]);
+                } else if (currentWordIndex > 0) {
+                    const prevIdx = currentWordIndex;
+                    currentWordIndex--;
+                    playKeySound(false);
+                    refreshWordsAround([prevIdx, currentWordIndex]);
+                    scrollToActiveWord();
+                }
+                return;
+            }
+
+            if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                e.preventDefault();
+                const charPos = currentItem.typed.length;
+                currentItem.typed += e.key;
+
+                if (charPos < currentItem.word.length && e.key === currentItem.word[charPos]) {
+                    correctCharsCount++;
+                    playKeySound(false);
+                } else {
+                    incorrectCharsCount++;
+                    playKeySound(true);
+                }
+
+                refreshWordsAround([currentWordIndex]);
+            }
+        });
+
+        function scrollToActiveWord() {
+            const activeWord = wordsContainer.children[currentWordIndex];
+            if (activeWord) {
+                const containerTop = wordsContainer.offsetTop;
+                const wordTop = activeWord.offsetTop;
+                if (wordTop - containerTop > 55) {
+                    wordsContainer.scrollTop = wordTop - containerTop - 12;
+                } else if (wordTop - containerTop < 12) {
+                    wordsContainer.scrollTop = 0;
+                }
+            }
+        }
+
+        function startTest() {
+            isStarted = true;
+            startOverlay.classList.add('opacity-0', 'pointer-events-none');
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function finishTest() {
+            clearInterval(timer);
+            isFinished = true;
+            playCompleteSound();
+
+            const timeElapsedMinutes = testDuration / 60;
+            const wpm = Math.round((correctCharsCount / 5) / timeElapsedMinutes);
+            const totalAttempts = correctCharsCount + incorrectCharsCount;
+            const accuracy = totalAttempts > 0 ? Math.max(0, Math.round((correctCharsCount / totalAttempts) * 100)) : 0;
+
+            resWpm.textContent = wpm;
+            resAccuracy.textContent = accuracy + '%';
+            resChars.textContent = `${correctCharsCount} / ${incorrectCharsCount}`;
+            resTime.textContent = testDuration + 's';
+
+            const sampleWords = wordsState.slice(0, 3).map(w => w.word).join(' ');
+            const defaultSearchTerm = sampleWords + ' bahasa indonesia';
+            googleSearchInput.value = defaultSearchTerm;
+            updateGoogleSearchLink(defaultSearchTerm);
+
+            typingArena.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            hiddenInput.blur();
+
+            const existingName = getSavedPlayerName().trim();
+            if (existingName) {
+                playerNameInput.value = existingName;
+                syncLeaderboardScore(existingName, wpm, accuracy, testDuration, { autoTriggered: true });
+            }
+        }
+
+        googleSearchInput.addEventListener('input', (e) => {
+            updateGoogleSearchLink(e.target.value);
+        });
+
+        function updateGoogleSearchLink(queryText) {
+            const encodedQuery = encodeURIComponent(queryText.trim() || 'bahasa indonesia');
+            btnGoogleSearch.href = `https://www.google.com/search?q=${encodedQuery}`;
+        }
+
+        function isTextInputElement(el) {
+            if (!el) return false;
+            if (el === hiddenInput) return false;
+            const tag = el.tagName;
+            return tag === 'TEXTAREA' || (tag === 'INPUT' && (!el.type || el.type === 'text' || el.type === 'search'));
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'a') {
+                if (isTextInputElement(document.activeElement)) return;
+                if (!settingsModal.classList.contains('hidden') || !leaderboardModal.classList.contains('hidden')) return;
+                e.preventDefault();
+                initTest();
+                focusTypingInput();
+            } else if (e.key === 'Tab' && !isFinished && settingsModal.classList.contains('hidden') && leaderboardModal.classList.contains('hidden')) {
+                e.preventDefault();
+                focusTypingInput();
+            }
+        });
+
+        btnRestart.addEventListener('click', () => {
+            initTest();
+            focusTypingInput();
+        });
+
+        btnRetry.addEventListener('click', () => {
+            initTest();
+            focusTypingInput();
+        });
+
+        function getLeaderboard() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY_LEADERBOARD);
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function syncLeaderboardScore(rawName, wpmNum, accuracyNum, durationNum, options = {}) {
+            const { autoTriggered = false } = options;
+            const cleanName = (rawName || '').trim() || 'Anonim';
+            const wpm = Number(wpmNum);
+            const accuracy = Number(accuracyNum);
+            const duration = Number(durationNum);
+            const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            setSavedPlayerName(cleanName);
+
+            const leaderboard = getLeaderboard();
+            const existingIndex = leaderboard.findIndex(
+                entry => entry.name.toLowerCase() === cleanName.toLowerCase() && Number(entry.duration) === duration
+            );
+
+            let status = 'inserted';
+
+            if (existingIndex !== -1) {
+                const prev = leaderboard[existingIndex];
+                const isBetter = wpm > prev.wpm || (wpm === prev.wpm && accuracy > prev.accuracy);
+
+                if (isBetter) {
+                    leaderboard[existingIndex] = {
+                        ...prev,
+                        name: cleanName,
+                        wpm,
+                        accuracy,
+                        duration,
+                        date: todayStr,
+                        updatedAt: Date.now()
+                    };
+                    status = 'upgraded';
+                } else {
+                    status = 'kept_higher';
+                }
+            } else {
+                leaderboard.push({
+                    name: cleanName,
+                    wpm,
+                    accuracy,
+                    duration,
+                    date: todayStr,
+                    updatedAt: Date.now()
+                });
+            }
+
+            leaderboard.sort((a, b) => b.wpm - a.wpm || b.accuracy - a.accuracy || (b.updatedAt || 0) - (a.updatedAt || 0));
+            const trimmed = leaderboard.slice(0, 50);
+
+            try {
+                localStorage.setItem(STORAGE_KEY_LEADERBOARD, JSON.stringify(trimmed));
+            } catch (e) {}
+
+            const sameDurationBoard = trimmed.filter(entry => Number(entry.duration) === duration);
+            const durationRank = sameDurationBoard.findIndex(
+                entry => entry.name.toLowerCase() === cleanName.toLowerCase()
+            ) + 1;
+
+            autoRankBadge.classList.remove('hidden');
+            if (status === 'upgraded') {
+                autoRankBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                autoRankBadge.textContent = `Rekor Baru (${duration}s)! #${durationRank}`;
+                rankStatusHint.textContent = `Skor ${cleanName} (${duration}s) otomatis diperbarui ke ${wpm} WPM (${accuracy}%) di peringkat #${durationRank}.`;
+                showToast(`Rekor baru! Peringkat ${cleanName} (${duration}s) diperbarui ke ${wpm} WPM (#${durationRank}).`);
+            } else if (status === 'inserted') {
+                autoRankBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400';
+                autoRankBadge.textContent = `Tercatat (${duration}s) #${durationRank}`;
+                rankStatusHint.textContent = `Skor ${cleanName} tersimpan di peringkat #${durationRank} kategori ${duration}s.`;
+                if (!autoTriggered) {
+                    showToast(`Skor ${cleanName} berhasil disimpan di peringkat #${durationRank} (${duration}s)!`);
+                }
+            } else {
+                const bestEntry = sameDurationBoard.find(
+                    entry => entry.name.toLowerCase() === cleanName.toLowerCase()
+                );
+                autoRankBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400';
+                autoRankBadge.textContent = `Rekor Terbaik (${duration}s): ${bestEntry ? bestEntry.wpm : ''} WPM`;
+                rankStatusHint.textContent = `Rekor sebelumnya (${bestEntry ? `${bestEntry.wpm} WPM, ${bestEntry.accuracy}%` : ''}) masih lebih tinggi sehingga tetap dipertahankan.`;
+                if (!autoTriggered) {
+                    showToast(`Skor belum melewati rekor terbaik ${cleanName} (${duration}s). Rekor lama dipertahankan.`);
+                }
+            }
+
+            lastScoreSavedForRun = true;
+            renderLeaderboardModal();
+        }
+
+        playerNameInput.addEventListener('input', () => {
+            if (lastScoreSavedForRun) {
+                btnSaveScore.disabled = false;
+                btnSaveScore.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        });
+
+        btnSaveScore.addEventListener('click', () => {
+            const name = playerNameInput.value.trim() || 'Anonim';
+            const wpm = parseInt(resWpm.textContent, 10) || 0;
+            const accuracyVal = parseInt(resAccuracy.textContent, 10) || 0;
+            syncLeaderboardScore(name, wpm, accuracyVal, testDuration, { autoTriggered: false });
+        });
+
+        function setLeaderboardFilter(filterValue) {
+            activeLbFilter = String(filterValue);
+            lbFilterBtns.forEach(btn => {
+                const isSelected = btn.getAttribute('data-lb-filter') === activeLbFilter;
+                if (isSelected) {
+                    btn.className = 'lb-filter-btn py-1.5 px-3 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
+                } else {
+                    btn.className = 'lb-filter-btn py-1.5 px-3 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                }
+            });
+            renderLeaderboardModal();
+        }
+
+        lbFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLeaderboardFilter(btn.getAttribute('data-lb-filter'));
+            });
+        });
+
+        function renderLeaderboardModal() {
+            const allScores = getLeaderboard();
+            const filteredScores = activeLbFilter === 'all'
+                ? allScores
+                : allScores.filter(item => String(item.duration) === activeLbFilter);
+
+            const activePlayer = getSavedPlayerName().toLowerCase();
+            leaderboardList.innerHTML = '';
+
+            if (filteredScores.length === 0) {
+                const emptyLabel = activeLbFilter === 'all'
+                    ? 'Belum ada skor tersimpan. Selesaikan tes untuk mencatatkan rekor!'
+                    : `Belum ada skor tersimpan untuk kategori durasi ${activeLbFilter} detik.`;
+                leaderboardList.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">${emptyLabel}</div>`;
+                return;
+            }
+
+            filteredScores.forEach((item, index) => {
+                const isCurrentPlayer = activePlayer && item.name.toLowerCase() === activePlayer;
+                const rankColor = index === 0
+                    ? 'text-amber-500 dark:text-amber-400 bg-amber-400/10 border-amber-400/30'
+                    : index === 1
+                    ? 'text-slate-600 dark:text-slate-300 bg-slate-300/20 dark:bg-slate-300/10 border-slate-400/30'
+                    : index === 2
+                    ? 'text-amber-700 dark:text-amber-600 bg-amber-600/10 border-amber-600/30'
+                    : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+
+                const rowBorder = isCurrentPlayer
+                    ? 'bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-400/50 dark:border-indigo-500/40'
+                    : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800';
+
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between p-3 rounded-2xl border text-sm transition ${rowBorder}`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs border ${rankColor}">${index + 1}</div>
+                        <div>
+                            <div class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                <span>${escapeHtml(item.name)}</span>
+                                ${isCurrentPlayer ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-medium">Anda</span>' : ''}
+                            </div>
+                            <div class="text-[10px] text-slate-500 flex items-center gap-1.5 mt-0.5">
+                                <span>${item.date}</span>
+                                <span>&bull;</span>
+                                <span class="px-1.5 py-0.2 rounded bg-slate-200/70 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 font-mono">${item.duration}s</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 font-mono">
+                        <div class="text-right">
+                            <span class="font-extrabold text-indigo-600 dark:text-indigo-400 text-base">${item.wpm}</span>
+                            <span class="text-[10px] text-slate-500 block">WPM</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-extrabold text-emerald-600 dark:text-emerald-400 text-base">${item.accuracy}%</span>
+                            <span class="text-[10px] text-slate-500 block">Akurasi</span>
+                        </div>
+                    </div>
+                `;
+                leaderboardList.appendChild(row);
+            });
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        btnCopyLink.addEventListener('click', () => {
+            const wpm = resWpm.textContent;
+            const accuracy = resAccuracy.textContent;
+            const duration = resTime.textContent;
+            
+            const shareData = btoa(JSON.stringify({ wpm, accuracy, duration, time: Date.now() }));
+            const baseUrl = window.location.href.split('#')[0];
+            const shareUrl = `${baseUrl}#share=${shareData}`;
+
+            copyToClipboard(shareUrl, 'Tautan publik berhasil disalin ke clipboard!');
+        });
+
+        btnCopyCard.addEventListener('click', () => {
+            const wpm = resWpm.textContent;
+            const accuracy = resAccuracy.textContent;
+            const duration = resTime.textContent;
+            
+            const cardText = `🏆 Hasil Tes Mengetik KetikKilat (Bahasa Indonesia)\n` +
+                             `⚡ Kecepatan: ${wpm} WPM\n` +
+                             `🎯 Akurasi: ${accuracy}\n` +
+                             `⏱️ Durasi: ${duration}\n` +
+                             `Coba kemampuan mengetikmu di KetikKilat sekarang!`;
+
+            copyToClipboard(cardText, 'Ringkasan kartu skor disalin ke clipboard!');
+        });
+
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                }).catch(() => {
+                    fallbackCopy(text, successMsg);
+                });
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Gagal menyalin teks.', true);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTest();
+            updateFontSizeClass();
+
+            const hash = window.location.hash;
+            if (hash.startsWith('#share=')) {
+                try {
+                    const encodedData = hash.replace('#share=', '');
+                    const decoded = JSON.parse(atob(encodedData));
+                    
+                    isFinished = true;
+                    typingArena.classList.add('hidden');
+                    resultsScreen.classList.remove('hidden');
+                    
+                    resWpm.textContent = decoded.wpm;
+                    resAccuracy.textContent = decoded.accuracy;
+                    resChars.textContent = `Publik`;
+                    resTime.textContent = decoded.duration;
+                    
+                    sharedBanner.classList.remove('hidden');
+                    sharedBannerTitle.textContent = "Melihat Hasil Kartu Berbagi Publik";
+                    sharedBannerSubtitle.textContent = `Skor ${decoded.wpm} WPM (${decoded.accuracy} akurasi) dari sesi publik.`;
+                    
+                    playerNameInput.disabled = true;
+                    btnSaveScore.disabled = true;
+                    btnSaveScore.classList.add('opacity-50', 'cursor-not-allowed');
+                } catch (e) {
+                    console.error("Invalid share link");
+                }
+            }
+        });
+
+        btnCloseShared.addEventListener('click', () => {
+            history.replaceState(null, null, ' ');
+            sharedBanner.classList.add('hidden');
+            initTest();
+        });
+
+        btnSettings.addEventListener('click', () => {
+            settingsModal.classList.remove('hidden');
+        });
+        btnCloseSettings.addEventListener('click', () => {
+            settingsModal.classList.add('hidden');
+        });
+        btnSaveSettings.addEventListener('click', () => {
+            settingsModal.classList.add('hidden');
+            initTest();
+        });
+
+        durationOptions.forEach(btn => {
+            btn.addEventListener('click', () => {
+                durationOptions.forEach(b => {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-500/15', 'dark:bg-indigo-600/20', 'text-indigo-600', 'dark:text-indigo-300');
+                    b.classList.add('border-slate-300', 'dark:border-slate-700', 'bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('border-indigo-500', 'bg-indigo-500/15', 'dark:bg-indigo-600/20', 'text-indigo-600', 'dark:text-indigo-300');
+                btn.classList.remove('border-slate-300', 'dark:border-slate-700', 'bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                testDuration = parseInt(btn.getAttribute('data-duration'), 10);
+                timeLeft = testDuration;
+                timerDisplay.textContent = timeLeft;
+            });
+        });
+
+        fontsizeOptions.forEach(btn => {
+            btn.addEventListener('click', () => {
+                fontsizeOptions.forEach(b => {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-500/15', 'dark:bg-indigo-600/20', 'text-indigo-600', 'dark:text-indigo-300');
+                    b.classList.add('border-slate-300', 'dark:border-slate-700', 'bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('border-indigo-500', 'bg-indigo-500/15', 'dark:bg-indigo-600/20', 'text-indigo-600', 'dark:text-indigo-300');
+                btn.classList.remove('border-slate-300', 'dark:border-slate-700', 'bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                fontSize = btn.getAttribute('data-size');
+                updateFontSizeClass();
+            });
+        });
+
+        btnThemeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            const htmlEl = document.documentElement;
+            if (isDarkMode) {
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-moon text-indigo-400';
+                themeText.textContent = 'Gelap';
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-sun text-amber-500';
+                themeText.textContent = 'Terang';
+            }
+        });
+
+        soundToggle.addEventListener('change', (e) => {
+            soundEnabled = e.target.checked;
+        });
+
+        btnLeaderboard.addEventListener('click', () => {
+            setLeaderboardFilter(String(testDuration));
+            leaderboardModal.classList.remove('hidden');
+        });
+        btnCloseLeaderboard.addEventListener('click', () => {
+            leaderboardModal.classList.add('hidden');
+        });
+        btnCloseLb.addEventListener('click', () => {
+            leaderboardModal.classList.add('hidden');
+        });
+        btnClearLeaderboard.addEventListener('click', () => {
+            const label = activeLbFilter === 'all'
+                ? 'seluruh riwayat peringkat'
+                : `riwayat peringkat untuk durasi ${activeLbFilter} detik`;
+            if (confirm(`Apakah Anda yakin ingin menghapus ${label}?`)) {
+                if (activeLbFilter === 'all') {
+                    localStorage.removeItem(STORAGE_KEY_LEADERBOARD);
+                } else {
+                    const remaining = getLeaderboard().filter(item => String(item.duration) !== activeLbFilter);
+                    localStorage.setItem(STORAGE_KEY_LEADERBOARD, JSON.stringify(remaining));
+                }
+                renderLeaderboardModal();
+                showToast('Riwayat peringkat berhasil dibersihkan.');
+            }
+        });
+
+        let toastTimeout = null;
+        function showToast(msg, isError = false) {
+            toastMsg.textContent = msg;
+            const icon = toast.querySelector('i');
+            if (isError) {
+                icon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-base';
+            } else {
+                icon.className = 'fa-solid fa-circle-check text-emerald-400 text-base';
+            }
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
